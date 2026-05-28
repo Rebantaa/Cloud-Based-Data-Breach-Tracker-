@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compliance Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M10 12l2 2 4-5"></path>
+            </svg>
+          </div>
+          <div>
+            <h2>Compliance Tracker</h2>
+            <p>Data Breach</p>
+          </div>
+        </div>
+
+        <div class="menu-group">
+          <p class="menu-title">Main</p>
+
+          <button class="menu-item active" data-page="dashboard" type="button">
+            <span class="menu-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+            </span>
+            <span>Dashboard</span>
+          </button>
+
+          <button class="menu-item" data-page="newbreach" type="button">
+            <span class="menu-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 8v8"></path>
+                <path d="M8 12h8"></path>
+              </svg>
+            </span>
+            <span>Log Breach</span>
+          </button>
+
+          <button class="menu-item" data-page="regulations" type="button">
+            <span class="menu-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M8 6h13"></path>
+                <path d="M8 12h13"></path>
+                <path d="M8 18h13"></path>
+                <path d="M3 6h.01"></path>
+                <path d="M3 12h.01"></path>
+                <path d="M3 18h.01"></path>
+              </svg>
+            </span>
+            <span>Regulations</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="menu-group bottom-links">
+        <div class="aws-tag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+          </svg>
+          <span>Hosted on AWS</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="pageTitle">Dashboard</h1>
+          <p class="subtitle">Track breach cases, deadlines, and compliance progress</p>
+        </div>
+
+        <div class="topbar-actions">
+          <div class="search-box">
+            <input type="text" placeholder="Search..." />
+          </div>
+          <button class="primary-btn" id="topActionBtn" type="button">Log New Breach</button>
+        </div>
+      </header>
+
+      <section class="page active" id="dashboardPage">
+        <div class="stats-grid" id="statsGrid"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>All Breach Incidents</h3>
+              <p class="small-text">Monitor current status and compliance readiness</p>
+            </div>
+
+            <div class="filter-tabs">
+              <button class="tab-btn active" data-filter="all" type="button">All</button>
+              <button class="tab-btn" data-filter="active" type="button">Active</button>
+              <button class="tab-btn" data-filter="resolved" type="button">Resolved</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Organization</th>
+                  <th>Severity</th>
+                  <th>Affected</th>
+                  <th>Date</th>
+                  <th>Progress</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="breachTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="newbreachPage">
+        <div class="form-layout">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3>Log New Breach</h3>
+                <p class="small-text">Add incident details and generate notification deadlines</p>
+              </div>
+            </div>
+
+            <form id="breachForm" class="form-grid">
+              <div class="field">
+                <label>Organization Name</label>
+                <input type="text" id="orgName" required />
+              </div>
+
+              <div class="field">
+                <label>Date Discovered</label>
+                <input type="datetime-local" id="discoveredDate" required />
+              </div>
+
+              <div class="field">
+                <label>Individuals Affected</label>
+                <input type="number" id="affectedCount" min="0" required />
+              </div>
+
+              <div class="field">
+                <label>Severity</label>
+                <select id="severity" required>
+                  <option value="">Select severity</option>
+                  <option value="low">Low</option>
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                  <option value="critical">Critical</option>
+                </select>
+              </div>
+
+              <div class="field full">
+                <label>Description</label>
+                <textarea id="description" rows="4"></textarea>
+              </div>
+
+              <div class="field full">
+                <label>Data Types Exposed</label>
+                <div class="checkbox-grid compact-checks">
+                  <label class="check-card"><input type="checkbox" name="dataTypes" value="PII" /><span>PII</span></label>
+                  <label class="check-card"><input type="checkbox" name="dataTypes" value="PHI" /><span>PHI</span></label>
+                  <label class="check-card"><input type="checkbox" name="dataTypes" value="Financial" /><span>Financial</span></label>
+                  <label class="check-card"><input type="checkbox" name="dataTypes" value="Credentials" /><span>Credentials</span></label>
+                  <label class="check-card"><input type="checkbox" name="dataTypes" value="Email" /><span>Email</span></label>
+                  <label class="check-card"><input type="checkbox" name="dataTypes" value="IP" /><span>Intellectual Property</span></label>
+                </div>
+              </div>
+
+              <div class="field full">
+                <label>Applicable Regulations</label>
+                <div class="checkbox-grid compact-checks" id="regulationOptions"></div>
+              </div>
+
+              <div class="form-actions full">
+                <button type="button" class="secondary-btn" id="cancelBtn">Cancel</button>
+                <button type="submit" class="primary-btn">Save Breach</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="regulationsPage">
+        <div class="reg-grid" id="regGrid"></div>
+      </section>
+
+      <section class="page" id="detailPage">
+        <div class="detail-header-row">
+          <button class="secondary-btn" id="backToDashboardBtn" type="button">← Back</button>
+        </div>
+
+        <div class="detail-grid">
+          <div class="card detail-main-card">
+            <div class="card-header">
+              <div>
+                <h3 id="detailOrgName">Breach Details</h3>
+                <p class="small-text" id="detailMeta"></p>
+              </div>
+            </div>
+
+            <div class="detail-summary-grid">
+              <div class="summary-box">
+                <span class="summary-label">Severity</span>
+                <span class="summary-value" id="detailSeverity"></span>
+              </div>
+              <div class="summary-box">
+                <span class="summary-label">Affected</span>
+                <span class="summary-value" id="detailAffected"></span>
+              </div>
+              <div class="summary-box">
+                <span class="summary-label">Status</span>
+                <span class="summary-value" id="detailStatus"></span>
+              </div>
+              <div class="summary-box">
+                <span class="summary-label">Data Types</span>
+                <span class="summary-value" id="detailDataTypes"></span>
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <h4>Description</h4>
+              <p id="detailDescription"></p>
+            </div>
+
+            <div class="detail-section">
+              <h4>Compliance Deadlines</h4>
+              <div id="detailDeadlines"></div>
+            </div>
+          </div>
+
+          <div class="detail-side-column">
+            <div class="card detail-side-card">
+              <div class="card-header">
+                <div>
+                  <h3>Evidence Files</h3>
+                  <p class="small-text">Stored in Amazon S3</p>
+                </div>
+                <button class="primary-btn" id="uploadEvidenceBtn" type="button">Upload File</button>
+              </div>
+              <div id="detailEvidence"></div>
+            </div>
+
+            <div class="card detail-side-card">
+              <div class="card-header">
+                <div>
+                  <h3>Audit Log</h3>
+                  <p class="small-text">Tracked project activity</p>
+                </div>
+              </div>
+              <div id="detailAudit"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
